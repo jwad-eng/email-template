@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloading Your File</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #444444;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 5px;
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .spinner {
+            border: 3px solid #f0f0f0;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .download-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .download-button:hover {
+            background-color: #0056b3;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title">Preparing download...</h1>
+        <div class="spinner" id="spinner"></div>
+        <p id="message">Please wait.</p>
+        <button id="manualDownload" class="download-button hidden" onclick="triggerDownload()">
+            Download Now
+        </button>
+    </div>
+
+    <script>
+        const fileUrl = 'https://firebasestorage.googleapis.com/v0/b/apts-pro.firebasestorage.app/o/TEST%2FAptTurnPro_28720618.zip?alt=media&token=6ebb17b2-1a4d-4992-ac86-ed3d8a8e1c14';
+
+        function triggerDownload() {
+            const link = document.createElement('a');
+            link.href = fileUrl;
+            link.download = 'AptTurnPro_28720618.zip';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                triggerDownload();
+                document.getElementById('spinner').style.display = 'none';
+                document.getElementById('title').textContent = 'Download started';
+                document.getElementById('message').textContent = 'If it doesn\'t start, click the button below.';
+                document.getElementById('manualDownload').classList.remove('hidden');
+            }, 300);
+        });
+    </script>
+</body>
+</html>
